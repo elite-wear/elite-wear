@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Wear | Premium Streetwear & Sneakers</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #000000;
+            --secondary: #ffffff;
+            --accent: #ff3c00;
+            --gold: #ffd700;
+            --light-gray: #f8f8f8;
+            --dark-gray: #1a1a1a;
+            --text-gray: #666;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--secondary);
+            color: var(--primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: var(--primary);
+            color: var(--secondary);
+            padding: 1.2rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            color: var(--secondary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            color: var(--accent);
+            font-size: 1.8rem;
+        }
+
+        .logo span {
+            color: var(--accent);
+            background: linear-gradient(45deg, var(--accent), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav ul li a {
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent);
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-icons a {
+            color: var(--secondary);
+            font-size: 1.3rem;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-icons a:hover {
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--accent);
+            color: white;
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--secondary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.85)), url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--secondary);
+            text-align: center;
+            padding: 10rem 5%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            color: var(--accent);
+            display: block;
+            font-size: 5rem;
+            margin-top: 0.5rem;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            opacity: 0.9;
+            color: #ddd;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background: linear-gradient(45deg, var(--accent), #ff6b00);
+            color: var(--secondary);
+            padding: 1.2rem 3rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 60, 0, 0.3);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255, 60, 0, 0.4);
+            background: linear-gradient(45deg, #ff6b00, var(--accent));
+        }
+
+        /* Brands Section */
+        .brands {
+            padding: 6rem 5%;
+            background-color: var(--light-gray);
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            text-align: center;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 5px;
+            background: linear-gradient(to right, var(--accent), var(--gold));
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 5px;
+        }
+
+        .section-subtitle {
+            color: var(--text-gray);
+            font-size: 1.1rem;
+            margin-bottom: 4rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .brands-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 4rem auto 0;
+        }
+
+        .brand-card {
+            background-color: var(--secondary);
+            padding: 2.5rem 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .brand-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            border-color: var(--accent);
+        }
+
+        .brand-logo-img {
+            height: 60px;
+            width: auto;
+            margin-bottom: 1.5rem;
+            object-fit: contain;
+            filter: grayscale(100%);
+            transition: filter 0.3s;
+        }
+
+        .brand-card:hover .brand-logo-img {
+            filter: grayscale(0%);
+        }
+
+        .brand-name {
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .brand-tag {
+            color: var(--accent);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Featured Products */
+        .featured {
+            padding: 6rem 5%;
+            background-color: var(--secondary);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .product-card {
+            background-color: var(--secondary);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+
+        .product-img {
+            height: 300px;
+            width: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-img {
+            transform: scale(1.05);
+        }
+
+        .product-info {
+            padding: 2rem;
+            position: relative;
+        }
+
+        .product-brand {
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-name {
+            font-weight: 700;
+            font-size: 1.4rem;
+            margin-bottom: 0.8rem;
+            line-height: 1.3;
+        }
+
+        .product-price {
+            font-weight: 900;
+            font-size: 1.8rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .product-price .old-price {
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            text-decoration: line-through;
+            font-weight: 500;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: linear-gradient(45deg, var(--accent), #ff6b00);
+            color: var(--secondary);
+            padding: 0.5rem 1.2rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            z-index: 2;
+        }
+
+        .product-actions {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            opacity: 0;
+            transform: translateX(20px);
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover .product-actions {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .product-actions button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-actions button:hover {
+            background: var(--accent);
+            transform: scale(1.1);
+        }
+
+        /* Corteiz Special */
+        .corteiz-special {
+            background: linear-gradient(135deg, var(--primary) 0%, #1a1a1a 100%);
+            color: var(--secondary);
+            padding: 8rem 5%;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .corteiz-special::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://i.imgur.com/xX8z9Yl.jpg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.2;
+        }
+
+        .corteiz-logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 6rem;
+            font-weight: 900;
+            letter-spacing: 5px;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 2;
+            text-transform: uppercase;
+            color: var(--secondary);
+            text-shadow: 3px 3px 0px var(--accent);
+        }
+
+        .corteiz-desc {
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            font-size: 1.2rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 2;
+            line-height: 1.8;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-gray);
+            color: var(--secondary);
+            padding: 6rem 5% 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 4rem;
+            max-width: 1400px;
+            margin: 0 auto 4rem;
+        }
+
+        .footer-col h3 {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            position: relative;
+            padding-bottom: 1rem;
+            color: var(--secondary);
+        }
+
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 3px;
+            background: var(--accent);
+            bottom: 0;
+            left: 0;
+        }
+
+        .footer-col p {
+            color: #aaa;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 1rem;
+        }
+
+        .footer-col ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--accent);
+            transform: translateX(5px);
+        }
+
+        .newsletter input {
+            padding: 1rem;
+            width: 100%;
+            margin-bottom: 1rem;
+            border: none;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            font-size: 1rem;
+        }
+
+        .newsletter input::placeholder {
+            color: #aaa;
+        }
+
+        .newsletter button {
+            background: linear-gradient(45deg, var(--accent), #ff6b00);
+            color: var(--secondary);
+            border: none;
+            padding: 1rem 2.5rem;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .newsletter button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 60, 0, 0.3);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            color: var(--secondary);
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 1.2rem;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 3rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #888;
+            font-size: 0.9rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+            
+            .hero h1 span {
+                font-size: 4rem;
+            }
+            
+            .corteiz-logo {
+                font-size: 5rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .hero h1 span {
+                font-size: 3.5rem;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+            
+            .corteiz-logo {
+                font-size: 4rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            nav {
+                position: fixed;
+                top: 0;
+                left: -100%;
+                width: 80%;
+                max-width: 300px;
+                height: 100vh;
+                background-color: var(--primary);
+                padding: 6rem 2rem 2rem;
+                transition: all 0.4s ease;
+                z-index: 1000;
+                box-shadow: 5px 0 20px rgba(0,0,0,0.2);
+            }
+
+            nav.active {
+                left: 0;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            nav ul li {
+                margin: 0.5rem 0;
+            }
+
+            nav ul li a {
+                display: block;
+                padding: 1rem;
+                border-bottom: 1px solid rgba(255,255,255,0.1);
+            }
+
+            .hero {
+                padding: 8rem 5%;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero h1 span {
+                font-size: 3rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .brands-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .corteiz-logo {
+                font-size: 3rem;
+                letter-spacing: 3px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero h1 span {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .corteiz-logo {
+                font-size: 2.5rem;
+                letter-spacing: 2px;
+            }
+            
+            .brands-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <a href="#" class="logo">
+                <i class="fas fa-crown logo-icon"></i>
+                ELITE <span>WEAR</span>
+            </a>
+            
+            <button class="mobile-menu-btn" id="menuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="#"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="#brands"><i class="fas fa-tag"></i> Brands</a></li>
+                    <li><a href="#featured"><i class="fas fa-store"></i> Shop</a></li>
+                    <li><a href="#corteiz"><i class="fas fa-fire"></i> Hot Drops</a></li>
+                    <li><a href="#"><i class="fas fa-newspaper"></i> New Arrivals</a></li>
+                </ul>
+            </nav>
+            
+            <div class="nav-icons">
+                <a href="#"><i class="fas fa-search"></i></a>
+                <a href="#"><i class="fas fa-user"></i></a>
+                <a href="#">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count">5</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>PREMIUM STREETWEAR<br><span>REDEFINED</span></h1>
+            <p>Exclusive sneakers, limited edition apparel, and the hottest drops from the world's most coveted brands. Experience luxury streetwear.</p>
+            <a href="#featured" class="cta-btn">Explore Collection</a>
+        </div>
+    </section>
+
+    <!-- Brands Section -->
+    <section class="brands" id="brands">
+        <h2 class="section-title">FEATURED BRANDS</h2>
+        <p class="section-subtitle">Partnering with the most exclusive streetwear and sneaker brands worldwide</p>
+        
+        <div class="brands-grid">
+            <div class="brand-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/a/a6/Logo_NIKE.svg" alt="Nike Logo" class="brand-logo-img">
+                <div class="brand-name">NIKE</div>
+                <div class="brand-tag">Air Jordan • Dunk</div>
+            </div>
+            
+            <div class="brand-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/2/20/Adidas_Logo.svg" alt="Adidas Logo" class="brand-logo-img">
+                <div class="brand-name">ADIDAS</div>
+                <div class="brand-tag">Yeezy • Ultraboost</div>
+            </div>
+            
+            <div class="brand-card">
+                <img src="https://i.imgur.com/9zQ8v7h.png" alt="Corteiz Logo" class="brand-logo-img">
+                <div class="brand-name">CORTEIZ</div>
+                <div class="brand-tag">Alcatraz • CRTZ</div>
+            </div>
+            
+            <div class="brand-card">
+                <img src="https://upload.wikimedia.org/wikipedia/en/thumb/3/37/Jumpman_logo.svg/800px-Jumpman_logo.svg.png" alt="Jordan Logo" class="brand-logo-img">
+                <div class="brand-name">JORDAN</div>
+                <div class="brand-tag">Retro • Limited</div>
+            </div>
+            
+            <div class="brand-card">
+                <img src="https://upload.wikimedia.org/wikipedia/en/thumb/4/44/Puma_AG.svg/800px-Puma_AG.svg.png" alt="Puma Logo" class="brand-logo-img">
+                <div class="brand-name">PUMA</div>
+                <div class="brand-tag">Suede • RS</div>
+            </div>
+            
+            <div class="brand-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/New_Balance_logo.svg/800px-New_Balance_logo.svg.png" alt="New Balance Logo" class="brand-logo-img">
+                <div class="brand-name">NEW BALANCE</div>
+                <div class="brand-tag">Made in USA • 990</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="featured" id="featured">
+        <h2 class="section-title">HOTTEST DROPS</h2>
+        <p class="section-subtitle">Limited edition releases that sell out within minutes</p>
+        
+        <div class="products-grid">
+            <!-- Product 1 - Nike Jordan -->
+            <div class="product-card">
+                <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');"></div>
+                <div class="product-info">
+                    <div class="product-brand">NIKE</div>
+                    <div class="product-name">Air Jordan 1 Retro High OG "Chicago"</div>
+                    <div class="product-price">$425 <span class="old-price">$500</span></div>
+                </div>
+                <div class="product-badge">Sold Out</div>
+                <div class="product-actions">
+                    <button><i class="fas fa-heart"></i></button>
+                    <button><i class="fas fa-eye"></i></button>
+                </div>
+            </div>
+            
+            <!-- Product 2 - Adidas Yeezy -->
+            <div class="product-card">
+                <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1549298916-b41d501d3772?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');"></div>
+                <div class="product-info">
+                    <div class="product-brand">ADIDAS</div>
+                    <div class="product-name">Yeezy Boost 350 V2 "Zebra" 2022</div>
+                    <div class="product-price">$320</div>
+                </div>
+                <div class="product-badge">Just Dropped</div>
+                <div class="product-actions">
+                    <button><i class="fas fa-heart"></i></button>
+                    <button><i class="fas fa-eye"></i></button>
+                </div>
+            </div>
+            
+            <!-- Product 3 - Corteiz -->
+            <div class="product-card">
+                <div class="product-img" style="background-image: url('https://i.imgur.com/7vW9Q2f.jpg');"></div>
+                <div class="product-info">
+                    <div class="product-brand">CORTEIZ</div>
+                    <div class="product-name">Alcatraz Tracksuit Set (Black/Orange)</div>
+                    <div class="product-price">$350 <span class="old-price">$420</span></div>
+                </div>
+                <div class="product-badge">Exclusive</div>
+                <div class="product-actions">
+                    <button><i class="fas fa-heart"></i></button>
+                    <button><i class="fas fa-eye"></i></button>
+                </div>
+            </div>
+            
+            <!-- Product 4 - New Balance -->
+            <div class="product-card">
+                <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1543508282-6319a3e2621f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');"></div>
+                <div class="product-info">
+                    <div class="product-brand">NEW BALANCE</div>
+                    <div class="product-name">990v6 Made in USA "Grey Day"</div>
+                    <div class="product-price">$220</div>
+                </div>
+                <div class="product-badge">Premium</div>
+                <div class="product-actions">
+                    <button><i class="fas fa-heart"></i></button>
+                    <button><i class="fas fa-eye"></i></button>
+                </div>
+            </div>
+            
+            <!-- Product 5 - Jordan 4 -->
+            <div class="product-card">
+                <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1600269452121-4f2416e55c28?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');"></div>
+                <div class="product-info">
+                    <div class="product-brand">JORDAN</div>
+                    <div class="product-name">Air Jordan 4 Retro "Military Black"</div>
+                    <div class="product-price">$280 <span class="old-price">$330</span></div>
+                </div>
+                <div class="product-badge">Restocked</div>
+                <div class="product-actions">
+                    <button><i class="fas fa-heart"></i></button>
+                    <button><i class="fas fa-eye"></i></button>
+                </div>
+            </div>
+            
+            <!-- Product 6 - Nike Dunk -->
+            <div class="product-card">
+                <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');"></div>
+                <div class="product-info">
+                    <div class="product-brand">NIKE</div>
+                    <div class="product-name">Dunk Low "Panda" (2023 Restock)</div>
+                    <div class="product-price">$130</div>
+                </div>
+                <div class="product-badge">Popular</div>
+                <div class="product-actions">
+                    <button><i class="fas fa-heart"></i></button>
+                    <button><i class="fas fa-eye"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Corteiz Special -->
+    <section class="corteiz-special" id="corteiz">
+        <div class="corteiz-logo">CORTEIZ</div>
+        <h2 class="section-title" style="color: var(--secondary);">RULES OF THE GAME</h2>
+        <p class="corteiz-desc">The London-based phenomenon that revolutionized streetwear. Known for cryptic marketing, guerrilla drops, and a cult following. Each release sells out in seconds. Are you ready for the next drop?</p>
+        <a href="#" class="cta-btn">Join Waitlist</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3>ELITE WEAR</h3>
+                <p>Premier destination for exclusive streetwear and limited edition sneakers. We deliver the hottest drops from the world's most coveted brands.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                    <a href="#"><i class="fab fa-discord"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Collections</h3>
+                <ul>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> New Arrivals</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Best Sellers</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Sneakers</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Apparel</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Accessories</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Brands</h3>
+                <ul>
+                    <li><a href="#"><i class="fas fa-check"></i> Nike</a></li>
+                    <li><a href="#"><i class="fas fa-check"></i> Adidas</a></li>
+                    <li><a href="#"><i class="fas fa-check"></i> Corteiz</a></li>
+                    <li><a href="#"><i class="fas fa-check"></i> Jordan</a></li>
+                    <li><a href="#"><i class="fas fa-check"></i> New Balance</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Stay Updated</h3>
+                <p>Get exclusive early access to drops and members-only promotions.</p>
+                <div class="newsletter">
+                    <input type="email" placeholder="Enter your email">
+                    <button>Subscribe</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            &copy; 2023 Elite Wear. All rights reserved. | Premium Streetwear & Sneaker Retailer
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const menuBtn = document.getElementById('menuBtn');
+        const mainNav = document.getElementById('mainNav');
+        
+        menuBtn.addEventListener('click', () => {
+            mainNav.classList.toggle('active');
+            
+            // Change icon
+            if (mainNav.classList.contains('active')) {
+                menuBtn.innerHTML = '<i class="fas fa-times"></i>';
+                document.body.style.overflow = 'hidden';
+            } else {
+                menuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                document.body.style.overflow = 'auto';
+            }
+        });
+        
+        // Close mobile menu when clicking a link
+        const navLinks = document.querySelectorAll('nav a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mainNav.classList.remove('active');
+                menuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                document.body.style.overflow = 'auto';
+            });
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top:
